@@ -2,7 +2,7 @@ name: ci-build
 on:
   push:
     branches:
-      - python_install
+      - refresh_logging
       - master
       - main
   pull_request:

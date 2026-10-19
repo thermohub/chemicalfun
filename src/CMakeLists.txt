@@ -29,8 +29,8 @@ if(USE_SPDLOG_PRECOMPILED)
    if(NOT TARGET spdlog::spdlog)
        find_package(spdlog CONFIG REQUIRED)
    endif()
-   target_compile_definitions(ChemicalFun PUBLIC USE_SPDLOG_PRECOMPILED)
-   target_link_libraries(ChemicalFun PUBLIC spdlog::spdlog)
+   #target_compile_definitions(ChemicalFun PUBLIC USE_SPDLOG_PRECOMPILED)
+   target_link_libraries(ChemicalFun PUBLIC spdlog::spdlog_header_only)
 endif()
 
 # Add the include paths to the ReactionsGenerator target
