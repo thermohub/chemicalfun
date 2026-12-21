@@ -19,13 +19,7 @@
 #ifndef MATRIXUTILS_H
 #define MATRIXUTILS_H
 
-// Eigen includes
-//#if _MSC_VER >= 1929
-//#include "Eigen/Dense"
-//#else
-#include "eigen3/Eigen/Dense"
-//#endif
-
+#include "Eigen/Dense"
 #include <map>
 #include <vector>
 

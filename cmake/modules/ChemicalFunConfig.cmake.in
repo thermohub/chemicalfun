@@ -11,7 +11,7 @@ if(NOT TARGET ChemicalFun::ChemicalFun)
     include("@PACKAGE_CHEMICALFUN_INSTALL_CONFIGDIR@/ChemicalFunTargets.cmake")
 endif()
 
-if(USE_SPDLOG_PRECOMPILED)
+if(@USE_SPDLOG_PRECOMPILED@)
    find_dependency(spdlog CONFIG)
 endif()
 
