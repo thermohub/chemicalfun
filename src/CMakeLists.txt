@@ -19,7 +19,7 @@ set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
 add_library(ChemicalFun ${HEADER_FILES_TOP} ${HEADER_FILES} ${SOURCE_FILES})
 
 if(EMSCRIPTEN)
-	set_target_properties(ChemicalFun PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    set_target_properties(ChemicalFun PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
 
 # Add an alias ChemicalFun::ChemicalFun to the target library ChemicalFun
@@ -30,7 +30,7 @@ if(USE_SPDLOG_PRECOMPILED)
        find_package(spdlog CONFIG REQUIRED)
    endif()
    target_compile_definitions(ChemicalFun PUBLIC USE_SPDLOG_PRECOMPILED)
-   target_link_libraries(ChemicalFun PUBLIC spdlog::spdlog)
+   target_link_libraries(ChemicalFun PUBLIC spdlog::spdlog_header_only)
 endif()
 
 # Add the include paths to the ReactionsGenerator target
@@ -38,6 +38,8 @@ target_include_directories(ChemicalFun
     PUBLIC
         "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR};${PROJECT_SOURCE_DIR}/src;${PROJECT_SOURCE_DIR}/include>"
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+
+target_include_directories(ChemicalFun PUBLIC $<TARGET_PROPERTY:Eigen3::Eigen,INTERFACE_INCLUDE_DIRECTORIES>)
 
 # Create install target for library
 install(TARGETS ChemicalFun

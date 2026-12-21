@@ -2,7 +2,7 @@ name: ci-build
 on:
   push:
     branches:
-      - python_install
+      - refresh_logging
       - master
       - main
   pull_request:
@@ -21,15 +21,12 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-13
           - macos-latest
         include:
           - os: ubuntu-latest
             conda_platform: linux-64
           - os: windows-latest
             conda_platform: win-64
-          - os: macos-13
-            conda_platform: osx-64
           - os: macos-latest
             conda_platform: osx-arm64
 
@@ -37,20 +34,22 @@ jobs:
 
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Setup Conda
-        uses: conda-incubator/setup-miniconda@v3
+        uses: conda-incubator/setup-miniconda@v4
         with:
-          auto-activate-base: false
-          channels: conda-forge, defaults
-          channel-priority: true
+          auto-activate: false
+          activate-environment: base
+          channels: conda-forge
 
       - name: Configuring Conda Environment
         run: |
           conda config --set always_yes yes --set changeps1 no
           conda config --add channels conda-forge
           conda install conda-devenv
-          conda devenv
+          conda run -n base python -m conda_devenv
 
       - name: Building, Testing & Installing chemicalfun
         if: matrix.os != 'windows-latest'

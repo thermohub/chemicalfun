@@ -26,7 +26,13 @@ Conda can be installed from [Miniconda](https://conda.io/miniconda.html).
 
 ### Install Dependencies (if not using Conda environment)
 
-The thermofun library uses nlohmann/json.hpp as thirdparty dependency to parse database files in json format. To install the header only json library in a terminal ```~/thermofun$``` execute the following: 
+ Download ChemicalFun source code using git clone command:
+
+```sh
+git clone --recurse-submodules https://github.com/thermohub/chemicalfun.git
+```
+
+The ChemicalFun library uses nlohmann/json.hpp as thirdparty dependency to parse database files in json format. To install the header only json library in a terminal ```~/chemicalfun$``` execute the following: 
 
 ```
 #!bash
