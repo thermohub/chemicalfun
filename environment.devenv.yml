@@ -2,18 +2,21 @@ name: chemicalfun
 
 channels:
   - conda-forge
+  - defaults
 
 dependencies:
-  - pip
-  - gxx_linux-64 # [linux]
   - cmake>=3.16
+  - git
+  - gcc_linux-64  # [linux] 
+  - gxx_linux-64  # [linux] 
+  - sysroot_linux-64 # [linux] 
+  - make  # [unix]
   - ninja
-  - clcache  # [win]
-  - ccache  # [unix]
+  - python>=3.10
+  - pip
+  - pytest
   - pybind11
   - eigen>=3.4.0
   - nlohmann_json
   - spdlog
-  - python>=3.7
-  - pytest
 

@@ -33,7 +33,7 @@ test -d /usr/local/include/eigen3/Eigen || {
         # Building eigen library
         mkdir -p ~/code && \
                 cd ~/code && \
-                git clone https://gitlab.com/libeigen/eigen.git -b 3.4.0 && \
+                git clone https://gitlab.com/libeigen/eigen.git  && \
                 cd eigen && \
                 mkdir -p build && \
                 cd build && \
@@ -53,7 +53,7 @@ test -d /usr/local/include/spdlog || {
         # Building spdlog library
         mkdir -p ~/code && \
                 cd ~/code && \
-                git clone https://github.com/gabime/spdlog -b v1.11.0  && \
+                git clone https://github.com/gabime/spdlog  && \
                 cd spdlog/include && \
                 sudo cp -r spdlog /usr/local/include
 

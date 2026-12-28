@@ -37,6 +37,11 @@ win32 {
   LIBPATH += "C:\usr\local\lib"
 }
 
+!win32 {
+  INCLUDEPATH   += "/usr/local/include/eigen3"
+  DEPENDPATH   += "/usr/local/include/eigen3"
+}
+
 # Define the directory where source code is located
 CHEMICALFUN_DIR =  $$PWD/src
 CHEMICALFUN_HEADERS_DIR =  $$PWD/include

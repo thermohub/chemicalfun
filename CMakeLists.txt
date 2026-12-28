@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.16...4.2)
 
 # Set the name of the project
-project(ChemicalFun VERSION 0.1.13 LANGUAGES CXX)
+project(ChemicalFun VERSION 0.1.14 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -71,7 +71,6 @@ if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
         /DNOMINMAX
     )
 endif()
-
 
 if(${CMAKE_CXX_COMPILER_ID} MATCHES "Clang")
     add_compile_options(-Wall -Wno-ignored-attributes -Wno-pedantic -Wno-variadic-macros -Wno-deprecated)
