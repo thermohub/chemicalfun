@@ -10,6 +10,13 @@ if(CHEMICALFUN_BUILD_PYTHON)
     endif()
 endif()
 
+if(USE_SPDLOG_PRECOMPILED)
+   if(NOT TARGET spdlog::spdlog)
+       find_package(spdlog CONFIG REQUIRED)
+   endif()
+   message(STATUS "Found spdlog v${spdlog_VERSION}")
+endif()
+
 find_package(Eigen3 REQUIRED NO_MODULE)
 if(Eigen3_VERSION VERSION_LESS 3.4)
   message(FATAL_ERROR "Eigen 3.4 or newer is required (found ${Eigen3_VERSION})")

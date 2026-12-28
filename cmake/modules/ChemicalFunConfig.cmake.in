@@ -14,6 +14,7 @@ endif()
 if(@USE_SPDLOG_PRECOMPILED@)
    find_dependency(spdlog CONFIG)
 endif()
+find_dependency(Eigen3 CONFIG)
 
 # Recommended check at the end of a cmake config file.
 check_required_components(ChemicalFun)
